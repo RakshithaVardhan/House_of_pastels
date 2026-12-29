@@ -921,7 +921,7 @@ function saveOrderToSheet(){
     var p=PRODUCTS.filter(function(x){return x.id===c.id})[0];
     var col=colourOf(p,c.colour);
     var data={dressNo:p.id,colour:col?col.name:"",size:c.size,price:p.price,shipping:bill.freeShip?0:bill.ship,total:bill.total,coupon:bill.coupon?bill.coupon.code:"",name:v.name,phone:v.phone,address:v.address+", "+v.city+(v.state?", "+v.state:""),pincode:v.pin,screenshot:"WhatsApp"};
-    fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(data)}).catch(function(){});
+    fetch(SHEET_URL+"?"+new URLSearchParams(data).toString(),{mode:"no-cors"}).catch(function(){});
   });
 }
 document.addEventListener("click",function(e){
