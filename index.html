@@ -913,11 +913,26 @@ document.getElementById("fPin").addEventListener("input",function(){
   lastPinLookedUp=pin;
   pinTimer=setTimeout(function(){lookupPin(pin);},350);
 });
+var SHEET_URL="https://script.google.com/macros/s/AKfycbw23N1v_s-vJsR9mV98e2aNkzzcd1tOEhju5U9U_rE-ec3FVEq3D9HpaKLERwO9CHcgDQ/exec";
+function saveOrderToSheet(){
+  if(!checkoutState)return;
+  var v=formValues(),bill=checkoutState.bill;
+  cart.forEach(function(c){
+    var p=PRODUCTS.filter(function(x){return x.id===c.id})[0];
+    var col=colourOf(p,c.colour);
+    var data={dressNo:p.id,colour:col?col.name:"",size:c.size,price:p.price,shipping:bill.freeShip?0:bill.ship,total:bill.total,coupon:bill.coupon?bill.coupon.code:"",name:v.name,phone:v.phone,address:v.address+", "+v.city+(v.state?", "+v.state:""),pincode:v.pin,screenshot:"WhatsApp"};
+    fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(data)}).catch(function(){});
+  });
+}
 document.addEventListener("click",function(e){
   var t=e.target;
-  if(t.id==="waSend"&&!validateForm()){
-    e.preventDefault();
-    toast("Please fill your name, phone, address, city and pincode 🌸");
+  if(t.id==="waSend"){
+    if(!validateForm()){
+      e.preventDefault();
+      toast("Please fill your name, phone, address, city and pincode 🌸");
+    }else{
+      saveOrderToSheet();
+    }
   }
 });
 function updateBag(){
