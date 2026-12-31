@@ -970,9 +970,10 @@ function updateBag(){
   }).join("");
   box.querySelectorAll("[data-rm]").forEach(function(b){b.onclick=function(){cart.splice(+b.dataset.rm,1);updateBag();};});
   var bill=billFor(subtotal,count,appliedCoupon);
-  var nudge=bill.freeShip?'✿ <b>10% OFF + FREE shipping</b> applied'
-    :bill.pct?'✿ <b>Up to 15% OFF</b> applied'
-    :'✿ Shop above ₹3,000 for <b>Up to 15% OFF</b>';
+  var nextPct=bill.count===1?10:bill.count===2?15:0;
+  var nudge='✿ <b>'+bill.pct+'% OFF</b> applied'
+    +(nextPct?'<br>Add 1 more set to get <b>'+nextPct+'% OFF</b>':'')
+    +(bill.freeShip?'<br><b>FREE shipping</b> applied':'<br>Shop for <b>'+fmt(bill.freeShipRemaining)+' more</b> to skip shipping charge');
   checkoutState={lines:lines,subtotal:subtotal,count:count,bill:bill};
   var payLink=upiLink(bill.total,"House of Pastels order");
   foot.innerHTML='<div class="bill">'
