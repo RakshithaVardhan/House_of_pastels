@@ -651,6 +651,7 @@ function setCardColour(id,name){
 document.getElementById("search").oninput=render;
 document.getElementById("sort").onchange=render;
 render();
+var dressLink=new URLSearchParams(location.search).get("dress");if(dressLink&&PRODUCTS.filter(function(x){return x.id===+dressLink})[0])openQuick(+dressLink);
 
 var overlay=document.getElementById("overlay"),quick=document.getElementById("quick"),drawer=document.getElementById("drawer");
 var cur=null,curSize=null,curColour=null;
