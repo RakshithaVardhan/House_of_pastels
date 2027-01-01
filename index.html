@@ -651,7 +651,6 @@ function setCardColour(id,name){
 document.getElementById("search").oninput=render;
 document.getElementById("sort").onchange=render;
 render();
-var dressLink=new URLSearchParams(location.search).get("dress");if(dressLink&&PRODUCTS.filter(function(x){return x.id===+dressLink})[0])openQuick(+dressLink);
 
 var overlay=document.getElementById("overlay"),quick=document.getElementById("quick"),drawer=document.getElementById("drawer");
 var cur=null,curSize=null,curColour=null;
@@ -1058,6 +1057,7 @@ fetch(SHEET_URL+"?action=sold").then(function(r){return r.text()}).then(function
 }).catch(function(){});
 var toastTimer;
 function toast(t){var el=document.getElementById("toast");el.textContent=t;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show")},2600);}
+var dressLink=new URLSearchParams(location.search).get("dress");if(dressLink&&PRODUCTS.filter(function(x){return x.id===+dressLink})[0])openQuick(+dressLink);
 </script>
 </body>
 </html>
